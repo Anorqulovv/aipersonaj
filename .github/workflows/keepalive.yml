@@ -1,0 +1,16 @@
+name: Keep Render awake
+
+# Render bepul server 15 daqiqa bo'sh tursa uxlaydi. Bu ish har ~13 daqiqada
+# /health ni "turtib" serverni uyg'oq ushlab turadi. Public repo'da Actions bepul.
+on:
+  schedule:
+    - cron: '*/13 * * * *'
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /health
+        run: |
+          curl -fsS --max-time 90 https://aipersonaj-server.onrender.com/health || true
